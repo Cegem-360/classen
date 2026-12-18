@@ -31,6 +31,18 @@
             'url' => route('category.show', ['category' => 'Raktári ajtók']),
         ],
     ];
+
+    /* Ünnepi zárva tartás (2026.12.24. – 2027.01.03.) – első slide-ként 2027. január 7. végéig, utána magától eltűnik */
+    if (now('Europe/Budapest')->lte(\Illuminate\Support\Carbon::parse('2027-01-07 23:59:59', 'Europe/Budapest'))) {
+        array_unshift($heroBannerItems, [
+            'title' => 'Ünnepi nyitvatartásunk',
+            'text' =>
+                '2026. december 24. és 2027. január 3. között zárva tartunk.<br><br>Utolsó munkanap: 2026. december 23.<br>Első munkanap: 2027. január 4.<br><br>Kellemes ünnepeket kívánunk!',
+            'img_url' => Vite::asset('resources/img/karacsonyi-nyitvatartas-2026.webp'),
+            'link_title' => 'Kapcsolat',
+            'url' => route('kapcsolat'),
+        ]);
+    }
 @endphp
 <div
     class="mx-auto flex h-1/2 flex-wrap items-center grid! grid-cols-[1fr_3fr] sm:grid-cols-1 bg-gradient-to-b from-[#978f88] to-[#c4c0bd] text-white">
