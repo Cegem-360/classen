@@ -32,8 +32,8 @@
         ],
     ];
 
-    /* Ünnepi zárva tartás (2026.12.24. – 2027.01.03.) – első slide-ként 2027. január 7. végéig, utána magától eltűnik */
-    if (now('Europe/Budapest')->lte(\Illuminate\Support\Carbon::parse('2027-01-07 23:59:59', 'Europe/Budapest'))) {
+    /* Ünnepi zárva tartás (2026.12.24. – 2027.01.03.) – első slide-ként 2027. január 4. végéig, utána magától eltűnik */
+    if (now('Europe/Budapest')->lte(\Illuminate\Support\Carbon::parse('2027-01-04 23:59:59', 'Europe/Budapest'))) {
         array_unshift($heroBannerItems, [
             'title' => 'Ünnepi nyitvatartásunk',
             'text' =>
